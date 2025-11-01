@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamonte - UX Flow Diagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .flow-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .flow-title {
+            font-size: 1.8rem;
+            color: #111827;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flow-container {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .step {
+            background: white;
+            border: 3px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .step.entry {
+            border-color: #f97316;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+        }
+        
+        .step.conversion {
+            border-color: #16a34a;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+        
+        .step.engagement {
+            border-color: #facc15;
+            background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: #16a34a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+        
+        .step-description {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .step-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .element-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #16a34a;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .element-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .element-title {
+            font-weight: 600;
+            color: #111827;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        
+        .element-desc {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        
+        .arrow {
+            text-align: center;
+            font-size: 3rem;
+            color: #16a34a;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .insight-card {
+            background: #f9fafb;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 4px solid;
+        }
+        
+        .insight-card.reduce {
+            border-color: #16a34a;
+        }
+        
+        .insight-card.increase {
+            border-color: #f97316;
+        }
+        
+        .insight-card.optimize {
+            border-color: #facc15;
+        }
+        
+        .insight-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .insight-title {
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .insight-items {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .insight-items li {
+            padding: 5px 0;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .insight-items li:before {
+            content: "→ ";
+            color: #16a34a;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .conversion-points {
+            background: #16a34a;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        .conversion-points h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .conversion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .conversion-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .conversion-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .metrics {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        .metrics h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .metric-box {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .step-title {
+                font-size: 1.2rem;
+            }
+            
+            .step-elements {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .step:hover {
+                transform: none;
+            }
+            
+            .arrow {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 Lamonte - UX Flow Diagram</h1>
+            <p class="subtitle">User Journey: Iklan → Landing Page → Checkout</p>
+            <div style="margin-top: 20px;">
+                <span style="display: inline-block; padding: 8px 16px; background: #fff7ed; color: #f97316; border-radius: 20px; margin: 5px; font-weight: 600;">🟠 Entry Point</span>
+                <span style="display: inline-block; padding: 8px 16px; background: #f0fdf4; color: #16a34a; border-radius: 20px; margin: 5px; font-weight: 600;">🟢 Conversion Point</span>
+                <span style="display: inline-block; padding: 8px 16px; background: #fefce8; color: #ca8a04; border-radius: 20px; margin: 5px; font-weight: 600;">🟡 Engagement</span>
+            </div>
+        </div>
+
+        <!-- Main Flow -->
+        <div class="flow-section">
+            <h2 class="flow-title">📍 Complete User Journey</h2>
+            
+            <div class="flow-container">
+                
+                <!-- Step 0: ADS -->
+                <div class="step entry">
+                    <div class="step-number" style="background: #f97316;">0</div>
+                    <div class="step-title">📱 IKLAN (Entry Point)</div>
+                    <div class="step-description">
+                        User melihat iklan di Meta Ads, Google Ads, atau TikTok Ads tentang promo baju anak Lamonte
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card" style="border-left-color: #f97316;">
+                            <div class="element-icon">📢</div>
+                            <div class="element-title">Platform</div>
+                            <div class="element-desc">Meta, Google, TikTok</div>
+                        </div>
+                        <div class="element-card" style="border-left-color: #f97316;">
+                            <div class="element-icon">🎯</div>
+                            <div class="element-title">Target</div>
+                            <div class="element-desc">Ibu 25-40 tahun</div>
+                        </div>
+                        <div class="element-card" style="border-left-color: #f97316;">
+                            <div class="element-icon">💰</div>
+                            <div class="element-title">Hook</div>
+                            <div class="element-desc">Diskon 30%, Gratis Ongkir</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 1: HERO -->
+                <div class="step conversion">
+                    <div class="step-number">1</div>
+                    <div class="step-title">🏠 HERO SECTION (First Impression)</div>
+                    <div class="step-description">
+                        5 detik pertama menentukan! User melihat value proposition yang jelas, visual menarik, dan countdown urgency.
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">💎</div>
+                            <div class="element-title">Headline</div>
+                            <div class="element-desc">"Baju Anak Berkualitas - Harga Terjangkau"</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">⏰</div>
+                            <div class="element-title">Countdown Timer</div>
+                            <div class="element-desc">Urgency & FOMO</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">✅</div>
+                            <div class="element-title">Trust Badge</div>
+                            <div class="element-desc">10,000+ Ibu Trusted</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🎯</div>
+                            <div class="element-title">Primary CTA</div>
+                            <div class="element-desc">"Belanja Sekarang"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 2: BENEFITS -->
+                <div class="step engagement">
+                    <div class="step-number">2</div>
+                    <div class="step-title">💡 BENEFITS (Build Trust)</div>
+                    <div class="step-description">
+                        User scroll untuk memahami mengapa harus belanja di Lamonte. 4 benefit utama mengurangi keraguan.
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">💎</div>
+                            <div class="element-title">Kualitas Premium</div>
+                            <div class="element-desc">Produk impor berkualitas</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">📦</div>
+                            <div class="element-title">Ready Stock</div>
+                            <div class="element-desc">Langsung kirim</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🚚</div>
+                            <div class="element-title">Pengiriman Cepat</div>
+                            <div class="element-desc">Same day shipping</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">💰</div>
+                            <div class="element-title">Harga Terjangkau</div>
+                            <div class="element-desc">Harga grosir untuk ecer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 3: PRODUCTS -->
+                <div class="step conversion">
+                    <div class="step-number">3</div>
+                    <div class="step-title">🛍️ FEATURED PRODUCTS (Showcase)</div>
+                    <div class="step-description">
+                        User melihat 3 produk unggulan dengan detail lengkap. Setiap produk punya CTA "Beli Sekarang".
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">🖼️</div>
+                            <div class="element-title">Product Images</div>
+                            <div class="element-desc">High-quality photos</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">⭐</div>
+                            <div class="element-title">Ratings & Reviews</div>
+                            <div class="element-desc">4.9/5 stars (127 ulasan)</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🏷️</div>
+                            <div class="element-title">Price & Discount</div>
+                            <div class="element-desc">-30% off, strike-through</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🛒</div>
+                            <div class="element-title">CTA per Product</div>
+                            <div class="element-desc">3x conversion points</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 4: SOCIAL PROOF -->
+                <div class="step engagement">
+                    <div class="step-number">4</div>
+                    <div class="step-title">⭐ SOCIAL PROOF (Trust Building)</div>
+                    <div class="step-description">
+                        User melihat bukti bahwa banyak orang sudah belanja & puas. Statistics + testimoni real.
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">📊</div>
+                            <div class="element-title">Statistics</div>
+                            <div class="element-desc">10K+ customers, 4.9/5 rating</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">💬</div>
+                            <div class="element-title">Testimonials</div>
+                            <div class="element-desc">3 customer reviews + foto</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">📷</div>
+                            <div class="element-title">Instagram Proof</div>
+                            <div class="element-desc">Follow @lamonte.id</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">✨</div>
+                            <div class="element-title">Real Photos</div>
+                            <div class="element-desc">Customer dengan produk</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 5: GUARANTEE -->
+                <div class="step engagement">
+                    <div class="step-number">5</div>
+                    <div class="step-title">🛡️ GUARANTEE (Remove Objections)</div>
+                    <div class="step-description">
+                        User yang masih ragu diyakinkan dengan jaminan. Mengurangi risk perception.
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">🔄</div>
+                            <div class="element-title">Garansi Retur</div>
+                            <div class="element-desc">7 hari money back</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">✅</div>
+                            <div class="element-title">100% Original</div>
+                            <div class="element-desc">Bukan imitasi/kw</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🔒</div>
+                            <div class="element-title">Pembayaran Aman</div>
+                            <div class="element-desc">Multiple payment methods</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">💳</div>
+                            <div class="element-title">Payment Options</div>
+                            <div class="element-desc">Transfer, E-wallet, COD</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 6: FAQ -->
+                <div class="step engagement">
+                    <div class="step-number">6</div>
+                    <div class="step-title">❓ FAQ (Handle Objections)</div>
+                    <div class="step-description">
+                        User mencari jawaban atas pertanyaan terakhir sebelum checkout. Mengurangi friction.
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">📦</div>
+                            <div class="element-title">Ready Stock?</div>
+                            <div class="element-desc">Ya, semua ready</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🚚</div>
+                            <div class="element-title">Lama Pengiriman?</div>
+                            <div class="element-desc">1-4 hari kerja</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">💰</div>
+                            <div class="element-title">Ecer atau Grosir?</div>
+                            <div class="element-desc">Bisa keduanya!</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">📏</div>
+                            <div class="element-title">Cara Cek Size?</div>
+                            <div class="element-desc">Ada size chart + CS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 7: FINAL CTA -->
+                <div class="step conversion">
+                    <div class="step-number">7</div>
+                    <div class="step-title">🎯 FINAL CTA (Conversion Point)</div>
+                    <div class="step-description">
+                        Last chance untuk convert! CTA besar, mencolok, dengan reinforce benefit & promo.
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">🛒</div>
+                            <div class="element-title">Belanja Sekarang</div>
+                            <div class="element-desc">Primary CTA button</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">💬</div>
+                            <div class="element-title">Chat WhatsApp</div>
+                            <div class="element-desc">Fast conversion channel</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🎁</div>
+                            <div class="element-title">Promo Reminder</div>
+                            <div class="element-desc">Gratis ongkir & diskon 30%</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">⭐</div>
+                            <div class="element-title">Benefit Icons</div>
+                            <div class="element-desc">Visual trust reinforcement</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <!-- Step 8: CHECKOUT -->
+                <div class="step conversion">
+                    <div class="step-number" style="background: #facc15; color: #111827;">✓</div>
+                    <div class="step-title">✅ CHECKOUT (External)</div>
+                    <div class="step-description">
+                        User redirect ke halaman checkout (Shopify/WooCommerce) atau langsung chat WhatsApp untuk order.
+                    </div>
+                    <div class="step-elements">
+                        <div class="element-card">
+                            <div class="element-icon">🛒</div>
+                            <div class="element-title">E-commerce</div>
+                            <div class="element-desc">Shopify/WooCommerce cart</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">💬</div>
+                            <div class="element-title">WhatsApp Order</div>
+                            <div class="element-desc">Direct chat ke CS</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">💳</div>
+                            <div class="element-title">Payment</div>
+                            <div class="element-desc">Multiple payment options</div>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">🎉</div>
+                            <div class="element-title">Conversion!</div>
+                            <div class="element-desc">Success! Order confirmed</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Conversion Points Summary -->
+            <div class="conversion-points">
+                <h3>🎯 8+ Conversion Points di Sepanjang Journey</h3>
+                <div class="conversion-grid">
+                    <div class="conversion-item">
+                        <strong>Hero Section</strong>
+                        <div>Primary CTA #1</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>Product Card 1</strong>
+                        <div>Beli Sekarang</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>Product Card 2</strong>
+                        <div>Beli Sekarang</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>Product Card 3</strong>
+                        <div>Beli Sekarang</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>View All Products</strong>
+                        <div>Browse more</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>Instagram CTA</strong>
+                        <div>Follow & shop</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>Final CTA</strong>
+                        <div>2 buttons (Shop + WA)</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>Sticky CTA Bar</strong>
+                        <div>Always visible</div>
+                    </div>
+                    <div class="conversion-item">
+                        <strong>WhatsApp Float</strong>
+                        <div>Quick access</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Friction Reducers -->
+        <div class="flow-section">
+            <h2 class="flow-title">🔧 Strategies untuk Mengurangi Friction</h2>
+            
+            <div class="insights-grid">
+                <div class="insight-card reduce">
+                    <div class="insight-icon">🚫</div>
+                    <div class="insight-title">Reduce Friction</div>
+                    <ul class="insight-items">
+                        <li>FAQ menghilangkan keraguan</li>
+                        <li>Garansi retur 7 hari</li>
+                        <li>Multiple payment options</li>
+                        <li>Chat WhatsApp langsung</li>
+                        <li>Size chart tersedia</li>
+                        <li>Clear product info</li>
+                    </ul>
+                </div>
+
+                <div class="insight-card increase">
+                    <div class="insight-icon">🚀</div>
+                    <div class="insight-title">Increase Urgency</div>
+                    <ul class="insight-items">
+                        <li>Countdown timer 24 jam</li>
+                        <li>Discount badges (-30%)</li>
+                        <li>"Promo Berakhir" copy</li>
+                        <li>Limited stock indicators</li>
+                        <li>Best seller tags</li>
+                        <li>Sticky CTA bar</li>
+                    </ul>
+                </div>
+
+                <div class="insight-card optimize">
+                    <div class="insight-icon">💡</div>
+                    <div class="insight-title">Build Trust</div>
+                    <ul class="insight-items">
+                        <li>10,000+ customers badge</li>
+                        <li>4.9/5 star ratings</li>
+                        <li>Real testimonials + foto</li>
+                        <li>100% original guarantee</li>
+                        <li>Payment security icons</li>
+                        <li>Instagram social proof</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expected Metrics -->
+        <div class="flow-section">
+            <div class="metrics">
+                <h3>📊 Expected Performance Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-value">3-7%</span>
+                        <span class="metric-label">Conversion Rate</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">&lt;40%</span>
+                        <span class="metric-label">Bounce Rate</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">&gt;2min</span>
+                        <span class="metric-label">Time on Page</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">&gt;15%</span>
+                        <span class="metric-label">CTA Click Rate</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">&gt;75%</span>
+                        <span class="metric-label">Scroll Depth</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-value">&gt;10%</span>
+                        <span class="metric-label">WhatsApp Clicks</span>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; text-align: center; opacity: 0.9;">
+                    ⚠️ Industry average: 2-3% conversion rate | Goal: 3-7% (2-3x better)
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="background: white; padding: 30px; border-radius: 20px; text-align: center; color: #6b7280;">
+            <p style="font-weight: 600; color: #111827; margin-bottom: 10px;">PT Lamonte Mode Internasional</p>
+            <p>UX Flow Diagram - Landing Page Conversion Optimization</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Created: October 2025 | Version 1.0</p>
+        </div>
+
+    </div>
+</body>
+</html>
